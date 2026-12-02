@@ -1,4 +1,3 @@
-![Vibe coded with Claude](https://img.shields.io/badge/vibe%20coded%20with-Claude-6ec6b8)
 # fast_2D_projection
 A website that can do real time theoretical EM 2D projections from an uploaded pdb or cif file. Just open the page in your own browser! **Let me know what other features you would like to use!**
 
@@ -19,34 +18,29 @@ A website that can do real time theoretical EM 2D projections from an uploaded p
 
 
 For a deployed static website (like this one!), the page loads into your browser cache and runs locally on your computer. **Your uploaded PDB file is never sent anywhere — it's just as safe as downloading and opening it locally**. But if you prefer to download your own copy of the html file permanently: 
-(1) Download [`Fast_2D_Projection_Visualization_v0.9.html`](https://github.com/haoyuewang27/fast_2D_projection/blob/main/Fast_2D_Projection_Visualization_v0.9.html)
+(1) Download [`Fast_2D_Projection_Visualization_v1.0.html`](https://github.com/haoyuewang27/fast_2D_projection/blob/main/Fast_2D_Projection_Visualization_v1.0.html)
 (2) Double click it and it should open in any modern browser (Chrome, Safari, ...)
 
 ## Physics
 
-**I haven't checked all the equations myself yet, I will update the readme file when I am done checking.** I used ChatGPT to check Claude's work and it passed, so I haven't checked it myself yet.
+**I finally checked it!.** ChatGPT helped.
 
-The electron scattering factor of each atom is parameterized as a sum of 5 Gaussians using Peng 1999 tabulated coefficients:
+The electron scattering factor of each atom is parameterized as a sum of 5 Gaussians using Peng 1996 tabulated coefficients (assumed neutral charge):
 
-```
-f(s) = Σᵢ aᵢ exp(−bᵢ s²)
-```
+$$
+f(s) = \sum_i a_i \exp(-b_i s^2)
+$$
 
-where `s = sinθ/λ` (Å⁻¹) is the scattering parameter, and `aᵢ` (Å) and `bᵢ` (Å²) are element-specific coefficients fit to electron diffraction data.
+where $s = \frac{\sin\theta}{\lambda}$ ($\text{Å}^{-1}$) is the scattering parameter, and $a_i$ (Å) and $ab_i$ (Å²) are element-specific coefficients fit to electron diffraction data.
 
-The 2D projected density per atom is obtained analytically from the 2D inverse Fourier transform of each Gaussian slice via the projection-slice theorem:
+The 2D projected density per atom is obtained analytically from the inverse Fourier transform of each electron scattering factor.
 
-```
-φᵢ(ρ) = (π aᵢ / b_eff,i) exp(−π²ρ² / b_eff,i)
-```
 
-where `ρ` is the 2D radial distance from the atom center and `b_eff,i = bᵢ + σ²` incorporates the user-controlled blur.
-
-**Reference:** Peng L-M (1999) *Micron* 30:625–648, Table 1.
+**Reference:** Peng et al (1996) *Acta Crystallogr A Found Crystallog* 52:257–276, Table 1.
 
 ## Development
 
-Built by vibe coding with Claude (Anthropic)
+Initially developed from vibe coding with Claude, later modified by me with assistance from ChatGPT.
 
 ## License
 
